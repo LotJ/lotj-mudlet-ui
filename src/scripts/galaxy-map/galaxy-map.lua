@@ -41,7 +41,8 @@ lotj.galaxyMap = lotj.galaxyMap or {
     ["Kamino"] = "kamino.png",
     ["Manaan"] = "manaan.png",
     ["Naboo"] = "naboo.png",
-    ["Mandalore"] = "mandalore.png"
+    ["Mandalore"] = "mandalore.png",
+    ["Eeropha"] = "eeropha.png"
     -- Add more planet-specific mappings here as needed
     -- ["Planet Name"] = "planetX.png",
   }
@@ -381,6 +382,12 @@ function lotj.galaxyMap.showAddSystemDialog()
   addButton:echo("<center><b>Add System</b></center>", "white", "c14")
   addButton:setCursor("PointingHand")
   addButton:setClickCallback(lotj.galaxyMap.handleAddSystemSubmit)
+
+  -- Mudlet reuses command lines with the same name, so clear out text from the last time the dialog was open
+  lotj.galaxyMap.addDialog.nameInput:clear()
+  lotj.galaxyMap.addDialog.xInput:clear()
+  lotj.galaxyMap.addDialog.yInput:clear()
+
   lotj.galaxyMap.addDialog:raiseAll()
 end
 
